@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D NEXA — Admin Upload Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding: 20px; display: flex; justify-content: center; }
+    .card {
+      background: #fff; width: 100%; max-width: 500px; padding: 28px;
+      border-radius: 16px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+    h2 { font-size: 1.4rem; margin-bottom: 4px; }
+    .sub { font-size: 0.88rem; color: #64748b; margin-bottom: 22px; }
+    .group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 0.95rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #0077ff; }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      background: #0077ff; color: #fff; font-weight: 700; font-size: 1rem;
+      cursor: pointer; margin-top: 8px;
+    }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    #status { margin-top: 14px; font-size: 0.9rem; font-weight: 700; text-align: center; }
+    .ok { color: #16a34a; }
+    .err { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>3D NEXA Admin Panel</h2>
+    <p class="sub">Upload new product directly to live website</p>
+
+    <form id="uploadForm">
+      <div class="group">
+        <label>Admin PIN</label>
+        <input type="password" id="pin" placeholder="Enter PIN" required />
+      </div>
+      <div class="group">
+        <label>Product Name</label>
+        <input type="text" id="name" placeholder="e.g., Bal Krishna 3D Wall Art" required />
+      </div>
+      <div class="group">
+        <label>Category</label>
+        <select id="category">
+          <option value="wall-art" data-label="3D Wall Art">3D Wall Art</option>
+          <option value="lotus" data-label="Festive & Lotus Décor">Festive & Lotus Décor</option>
+          <option value="custom" data-label="Custom Cutouts">Custom Cutouts</option>
+        </select>
+      </div>
+      <div class="group">
+        <label>Available Sizes (comma ne vegle kara)</label>
+        <input type="text" id="sizes" placeholder='e.g., 12"x14", 16"x20", 18"x24"' required />
+      </div>
+      <div class="group">
+        <label>Price (Optional)</label>
+        <input type="text" id="price" placeholder="e.g., ₹999 (or leave blank)" />
+      </div>
+      <div class="group">
+        <label>Short Description</label>
+        <textarea id="desc" rows="3" placeholder="Product details..." required></textarea>
+      </div>
+      <div class="group">
+        <label>Product Photo</label>
+        <input type="file" id="photo" accept="image/*" required />
+      </div>
+      <button type="submit" class="btn" id="submitBtn">Upload Product</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://3dnexa.vercel.app/";
+
+    document.getElementById("uploadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const status = document.getElementById("status");
+      const file = document.getElementById("photo").files[0];
+
+      if (!file) return;
+
+      btn.disabled = true;
+      btn.textContent = "Uploading Photo...";
+      status.textContent = "";
+
+      const reader = new FileReader();
+      reader.onload = async function () {
+        const base64Data = reader.result.split(",")[1];
+        const catSelect = document.getElementById("category");
+        const catLabel = catSelect.options[catSelect.selectedIndex].dataset.label;
+
+        const payload = {
+          pin: document.getElementById("pin").value.trim(),
+          name: document.getElementById("name").value.trim(),
+          category: catSelect.value,
+          categoryLabel: catLabel,
+          sizes: document.getElementById("sizes").value.trim(),
+          price: document.getElementById("price").value.trim(),
+          desc: document.getElementById("desc").value.trim(),
+          fileName: Date.now() + "_" + file.name,
+          mimeType: file.type,
+          imageBase64: base64Data
+        };
+
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+
+          if (result.status === "success") {
+            status.className = "ok";
+            status.textContent = "Product uploaded! Website var live zala aahe.";
+            document.getElementById("uploadForm").reset();
+          } else {
+            status.className = "err";
+            status.textContent = result.message || "Upload failed!";
+          }
+        } catch (err) {
+          status.className = "err";
+          status.textContent = "Network error! Script URL check kara.";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Upload Product";
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
