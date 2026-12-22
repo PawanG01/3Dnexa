@@ -1,1 +1,178 @@
-<h1>3D NEXA Website Test Live!</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D NEXA | Dream • Design • Print — CSN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand">
+        <img src="images/logo.png" alt="3D NEXA Logo" class="brand-logo" />
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#custom-order">Custom Order</a>
+        <a href="https://wa.me/c/918830809335" target="_blank" class="btn btn-primary nav-cta">
+          WhatsApp Store
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <!-- Left Content -->
+      <div class="hero-content">
+        <div class="location-pill">
+          <span class="dot"></span> 3D Printing Studio • Chhatrapati Sambhajinagar (CSN)
+        </div>
+        <h1>Dream. Design. <span class="text-gradient">Print.</span></h1>
+        <p class="hero-sub">
+          Precision 3D printed divine wall art, festive Lotus gifting collections, and custom décor crafted with care. Lightweight, durable, and built to impress.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#catalogue" class="btn btn-primary">Explore Catalogue</a>
+          <a href="https://wa.me/c/918830809335" target="_blank" class="btn btn-outline">
+            Open WhatsApp Catalogue
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>0.1 mm</strong>
+            <span>Fine Detail</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Eco-Friendly PLA</span>
+          </div>
+          <div class="stat">
+            <strong>Custom</strong>
+            <span>Sizes & Colors</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Product Showcase -->
+      <div class="hero-visual">
+        <div class="showcase-card">
+          <div class="showcase-badge">Bestseller • LED Ready</div>
+          <img src="images/bal-krishna.png" alt="Bal Krishna 3D Wall Art" />
+          <div class="showcase-footer">
+            <div>
+              <h4>Bal Krishna 3D Wall Art</h4>
+              <p>Sizes: 12"×14" • 16"×20" • 18"×24"</p>
+            </div>
+            <a href="https://wa.me/918830809335?text=Hi%203D%20NEXA!%20I%20want%20to%20order%20Bal%20Krishna%203D%20Wall%20Art." target="_blank" class="btn-mini">
+              Order
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2>Our 3D Printing Services</h2>
+        <p>High-precision 3D printing crafted for homes, temples, gifting, and custom business needs.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3>3D Divine Wall Art</h3>
+          <p>Lightweight, intricate 3D wall pieces for home, office, and temple. Ready for warm LED backlighting.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3>Festive & Lotus Décor</h3>
+          <p>Vibrant 3D printed Lotus tea light holders, multipurpose boxes, bowls, and petal plates for gifting.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3>Custom Cutouts & Props</h3>
+          <p>Clean-finish 3D cutouts, seasonal motifs, nameplates, and custom silhouettes for shops or events.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3>Bulk & Custom Orders</h3>
+          <p>Custom 3D modeling, corporate gifting sets, and batch printing in your preferred colors and sizes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PRODUCT CATALOGUE SECTION -->
+  <section id="catalogue" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Collection</span>
+        <h2>Featured 3D Catalogue</h2>
+        <p>Click on any product to view details, choose size, and order directly on WhatsApp.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="wall-art">Wall Art</button>
+        <button class="filter-btn" data-filter="lotus">Lotus Collection</button>
+        <button class="filter-btn" data-filter="custom">Custom Cutouts</button>
+      </div>
+
+      <!-- Products ithe script.js madhun automatically load hotil -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL POPUP (MODAL) -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-content">
+        <div class="modal-img-wrap">
+          <img id="modalImg" src="" alt="Product Preview" />
+        </div>
+        <div class="modal-info">
+          <span class="modal-cat" id="modalCat"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalDesc"></p>
+
+          <div class="size-selector">
+            <label>Select Size / Option:</label>
+            <div class="size-options" id="modalSizes"></div>
+          </div>
+
+          <a href="#" id="modalWaBtn" target="_blank" class="btn btn-wa-full">
+            Order Selected on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3 (Custom Order & Footer) ithe add honar -->
+
+  <script src="script.js"></script>
+</body>
+</html>
