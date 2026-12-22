@@ -1,5 +1,5 @@
 // --- 1. CONFIG ---
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx7K1xVxLj7s8zXj0t0OyGMFhDSzkp5xDyM_If0eP6gP0MsBV-QkYKNVbWbm8PhITNd8g/exec"; // Google Apps Script Deploy URL ithe tak
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbKej1IPrEYL0Smbf_Pce7WXL-6vN3dRoNCnMfRQDojnkVyRiiTldLygSKXwpir727YQ/exec"; // Google Apps Script Deploy URL ithe tak
 const WA_NUMBER = "9189565254442";
 
 // --- 2. MOBILE MENU ---
